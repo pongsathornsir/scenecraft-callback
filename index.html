@@ -1,1 +1,58 @@
-<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Scenecraft</title><p>Back to Scenecraft...</p><script>location.replace("http://127.0.0.1:5080/connect/tiktok/callback" + location.search);</script></script></p></title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Scenecraft</title>
+<script>
+  // Login redirect: TikTok sends the browser back here with ?code=…&state=… (or ?error=…).
+  // Pass it on to Scenecraft on this computer. Without those, this is the website.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.has("code") || q.has("error") || q.has("state")) {
+      location.replace("http://127.0.0.1:5080/connect/tiktok/callback" + location.search);
+      document.documentElement.setAttribute("data-forwarding", "1");
+    }
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+<style>
+  html[data-forwarding] main { display: none; }
+  html:not([data-forwarding]) #fwd { display: none; }
+  .steps { padding-left: 20px; } .steps li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<p id="fwd">Back to Scenecraft… · กำลังกลับไปที่ Scenecraft…</p>
+<main>
+<nav><a href="./">Scenecraft</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+<h1>Scenecraft</h1>
+<p class="muted">Turn a short script into a narrated video, review it, and post it to your own channels.</p>
+
+<h2>What it does</h2>
+<ol class="steps">
+  <li><b>Write</b> a short script or let AI draft one from your idea.</li>
+  <li><b>Create</b>: Scenecraft makes AI-generated scenes, a voice-over and subtitles, and puts them together into a video.</li>
+  <li><b>Review</b>: you check every scene and the facts, then approve the exact version you want.</li>
+  <li><b>Post</b> to your own YouTube channel, Facebook Page or TikTok account. Before posting to TikTok you see which account it goes to, choose who can view it, whether to allow comments, Duet and Stitch, and whether it is promotional content. Nothing is sent until you confirm.</li>
+</ol>
+
+<h2>How it works with TikTok</h2>
+<ul>
+  <li>You connect your TikTok account with TikTok Login. Scenecraft asks only for your basic profile (<code>user.info.basic</code>) and permission to post videos you approve (<code>video.publish</code>).</li>
+  <li>Every video is labelled as AI-generated content.</li>
+  <li>You can disconnect at any time in Scenecraft or in the TikTok app.</li>
+</ul>
+
+<h2>Where it runs</h2>
+<p>Scenecraft runs on your own computer. Your projects and account tokens stay there, encrypted. See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+
+<hr>
+<h2 lang="th">Scenecraft คืออะไร</h2>
+<p lang="th">เครื่องมือเปลี่ยนบทสั้นๆ เป็นวิดีโอพร้อมเสียงบรรยายและภาพจาก AI ผู้ใช้ตรวจและอนุมัติทุกคลิปก่อน แล้วจึงโพสต์ลง YouTube, Facebook หรือ TikTok ของตัวเอง โดยเลือกเองว่าใครเห็นได้ เปิดคอมเมนต์/ดูเอ็ต/สติตช์ไหม และเป็นเนื้อหาโฆษณาหรือไม่ ไม่มีอะไรถูกส่งจนกว่าจะกดยืนยัน</p>
+
+<p class="muted">Contact: <a href="https://github.com/pongsathornsir/scenecraft-callback/issues">GitHub issues</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+</main>
+</body>
+</html>
